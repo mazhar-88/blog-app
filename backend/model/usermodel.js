@@ -1,0 +1,14 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+
+const userSchema = new Schema({
+    name: String,
+    email: String,
+    password: String,
+    date: { type: Date, default: Date.now },
+},{
+    collection:'users'
+});
+
+const usersmodel = mongoose.model('Users', userSchema);
+module.exports = usersmodel;

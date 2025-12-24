@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/">{{ appName }}</a>
+
+    <div class="d-flex ms-auto">
+
+      <!-- Admin only -->
+      <a
+        *ngIf="isAdmin"
+        class="btn btn-outline-primary me-2"
+        routerLink="/new-post"
+      >
+        New Post
+      </a>
+
+      <!-- Not logged in -->
+      <button
+        *ngIf="!isLoggedIn"
+        class="btn btn-outline-primary me-2"
+        (click)="login()"
+      >
+        Login
+      </button>
+
+      <!-- Logged in (admin OR user) -->
+      <button
+        *ngIf="isLoggedIn"
+        class="btn btn-outline-danger"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+</nav>
